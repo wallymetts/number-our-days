@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#536b57">
+  <meta name="description" content="A gentle daily reminder to number our days and receive today as a gift.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Number Our Days</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <header class="hero">
+      <div class="mark" aria-hidden="true">N</div>
+      <p class="eyebrow">A daily practice</p>
+      <h1>Number Our Days</h1>
+      <blockquote>
+        <p>“Teach us to number our days, that we may gain a heart of wisdom.”</p>
+        <cite>Psalm 90:12</cite>
+      </blockquote>
+    </header>
+
+    <section class="card setup" aria-labelledby="settings-heading">
+      <div>
+        <p class="section-label">Your reflection</p>
+        <h2 id="settings-heading">Set your horizon</h2>
+        <p class="supporting">Your details stay only on this device.</p>
+      </div>
+      <form id="settings-form">
+        <label for="birth-date">Date of birth</label>
+        <input id="birth-date" name="birthDate" type="date" required autocomplete="bday">
+        <label for="lifespan">Assumed lifespan</label>
+        <div class="input-suffix">
+          <input id="lifespan" name="lifespan" type="number" min="1" max="150" step="1" value="80" required inputmode="numeric">
+          <span>years</span>
+        </div>
+        <button type="submit">Show my days</button>
+      </form>
+    </section>
+
+    <section id="reflection" class="reflection" aria-labelledby="countdown-heading" hidden>
+      <div class="card countdown-card">
+        <p class="section-label" id="countdown-label">Days remaining in this assumption</p>
+        <h2 id="countdown-heading" class="count" tabindex="-1"><span id="days-remaining">0</span><span class="count-unit">days</span></h2>
+        <p id="target-date" class="target-date"></p>
+        <p id="gift-message" class="gift-message" hidden>Every additional day is a gift.</p>
+      </div>
+
+      <div class="card progress-card">
+        <div class="progress-heading">
+          <div>
+            <p class="section-label">Life progress</p>
+            <h2><span id="progress-percent">0</span>% of this horizon</h2>
+          </div>
+          <p><span id="days-lived">0</span> days lived</p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Life progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <p class="daily-note">An assumption, not a promise. Today is a gift.</p>
+      <button id="edit-settings" class="text-button" type="button">Change my details</button>
+    </section>
+  </main>
+  <footer>Return tomorrow. Receive the day.</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
